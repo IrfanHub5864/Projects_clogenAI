@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body { font-family: Arial; margin: 0; padding: 0; }
+        header, footer { background: #333; color: white; padding: 15px; }
+        main { padding: 30px; }
+        .btn {
+            background: blue;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .card {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>My Company</h2>
+</header>
+{% if messages %}
+<div id="message-container">
+    {% for message in messages %}
+        <p class="message {{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+</div>
+
+<script>
+    setTimeout(() => {
+        const container = document.getElementById('message-container');
+        if(container){
+            container.style.display = 'none';
+        }
+    }, 2000); // 2000 ms = 2 seconds
+</script>
+
+<style>
+    .message {
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+
+    .success { background: #d4edda; color: #155724; }
+    .error { background: #f8d7da; color: #721c24; }
+    .warning { background: #fff3cd; color: #856404; }
+</style>
+{% endif %}
+
+<main>
+    <div class="card">
+        <h3>Login</h3>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Login</button>
+        </form>
+
+        <p>Don’t have an account?
+            <a href="{% url 'register' %}">Register</a>
+        </p>
+    </div>
+</main>
+
+<footer>
+    <p>© 2025 My Company — All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Only Page</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+        }
+        header, footer {
+            background: #333;
+            color: white;
+            padding: 15px;
+        }
+        main {
+            padding: 30px;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h2>Staff Only Area</h2>
+    <div style="float:right;">
+        <a href="{% url 'dashboard' %}">Dashboard</a> |
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</header>
+
+<main>
+    <h3>Welcome, {{ user.username }}!</h3>
+    <p>This page is only visible to staff users.</p>
+
+    <h4>Staff Tools</h4>
+    <ul>
+        <li><a href="#">View Reports</a></li>
+        <li><a href="#">Manage Users</a></li>
+        <li><a href="#">Company Settings</a></li>
+    </ul>
+</main>
+
+<footer>
+    <p>© 2025 My Company — All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Company Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* LIGHT THEME */
+        body.light {
+            background: #ffffff;
+            color: #000000;
+        }
+        body.light header,
+        body.light footer {
+            background: #333;
+            color: white;
+        }
+
+        /* DARK THEME */
+        body.dark {
+            background: #121212;
+            color: #ffffff;
+        }
+        body.dark header,
+        body.dark footer {
+            background: #000;
+            color: #ffffff;
+        }
+
+        header, footer {
+            padding: 15px;
+        }
+
+        header a, footer a {
+            color: yellow;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        .btn {
+            background: blue;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .theme-button {
+            padding: 6px 12px;
+            margin: 5px;
+            border-radius: 5px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+{% if messages %}
+<div id="message-container">
+    {% for message in messages %}
+        <p class="message {{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+</div>
+
+<script>
+    setTimeout(() => {
+        const container = document.getElementById('message-container');
+        if(container){
+            container.style.display = 'none';
+        }
+    }, 2000); // 2000 ms = 2 seconds
+</script>
+
+<style>
+    .message {
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+
+    .success { background: #d4edda; color: #155724; }
+    .error { background: #f8d7da; color: #721c24; }
+    .warning { background: #fff3cd; color: #856404; }
+</style>
+{% endif %}
+
+<body class="{{ theme }}">
+
+<header>
+    <h2>My Company</h2>
+
+    <div style="float:right;">
+        {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn">Login</a>
+            <a href="{% url 'register' %}" class="btn">Register</a>
+        {% endif %}
+    </div>
+</header>
+
+<main>
+
+    {% if user.is_authenticated %}
+
+    <h3>Welcome, {{ user.username }}!</h3>
+    <p>You are successfully logged in.</p>
+    <p>Session expires in: {{ expiry }} seconds</p>
+
+    <h4>Theme: <strong>{{ theme }}</strong></h4>
+
+    <!-- Theme Switch -->
+    <a href="{% url 'set_theme' 'dark' %}" class="theme-button">Dark Mode</a>
+    <a href="{% url 'set_theme' 'light' %}" class="theme-button">Light Mode</a>
+
+    <hr>
+
+    <h4>Your Account Info</h4>
+    <ul>
+        <li><strong>Username:</strong> {{ user.username }}</li>
+        <li><strong>Email:</strong> {{ user.email }}</li>
+        <li><strong>Member Since:</strong> {{ user.date_joined|date:"F j, Y" }}</li>
+        <li><strong>Last Login:</strong> {{ user.last_login|date:"F j, Y, g:i A" }}</li>
+    </ul>
+
+    <hr>
+
+    <h4>Company Updates</h4>
+    <ul>
+        <li>✔ New portal features coming soon.</li>
+        <li>✔ Maintenance scheduled for next week.</li>
+        <li>✔ Employee meeting on Monday at 10 AM.</li>
+    </ul>
+
+    <hr>
+
+    <h4>Quick Links</h4>
+    <ul>
+        <li><a href="#">View Profile</a></li>
+        <li><a href="#">Company Policies</a></li>
+        <li><a href="#">Support</a></li>
+    </ul>
+
+    {% else %}
+
+        <h3>Welcome to our company website</h3>
+        <p>Please login or register to access your dashboard.</p>
+        <a href="{% url 'login' %}" class="btn">Login</a>
+        <a href="{% url 'register' %}" class="btn">Register</a>
+
+    {% endif %}
+</main>
+
+<footer>
+    <p>© 2025 My Company — All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
